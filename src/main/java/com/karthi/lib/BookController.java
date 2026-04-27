@@ -16,8 +16,6 @@ public class BookController {
 
     public static String libraryName = "K Library";
 
-    @Autowired
-    public BookService bookService;
 
     @RequestMapping({"/", "/home"})
     public String home(Model model) {
@@ -53,35 +51,13 @@ public class BookController {
         return "/views/home.jsp";
     }
 
-    @RequestMapping("/addBook")
-    public String addBook(Model model) {
-        model.addAttribute("libraryName", libraryName);
-        return "/views/addBook.jsp";
-    }
+//    Add Book Mapping
 
 
-    @RequestMapping("/viewBooks")
-    public String viewBooks(Model model) {
-        model.addAttribute("libraryName", libraryName);
-        model.addAttribute("books",bookService.findAllBooks());
-        return "/views/viewBooks.jsp";
-    }
+//  View Book Mapping
 
-    @RequestMapping("/contact")
-    public String contact(Model model) {
-        model.addAttribute("libraryName", libraryName);
-        return "/views/contact.jsp";
-    }
+//  Contact us page Mapping
 
-    @GetMapping("/saveBook")
-    public String save(@ModelAttribute BookModel bookModel, RedirectAttributes ra) {
-        System.out.println(bookModel);
-        BookModel book = bookService.findBookById(bookModel.getBookId());
-        if(book != null) {
-            ra.addFlashAttribute("error", "Book Already Exists");
-            return  "redirect:/addBook";
-        }
-        bookService.saveBook(bookModel);
-        return  "redirect:/viewBooks";
-    }
+// Save a Book Mapping
+
 }

@@ -23,19 +23,6 @@ public class BookRepository {
 
     ));
 
-    public List<BookModel> findAll(){
-        return  allBooks;
-    }
 
-
-    public void save(BookModel book) {
-        allBooks.add(book);
-    }
-
-    public BookModel findById(int id) {
-        return allBooks.stream()
-                .filter(b -> b.getBookId() == id)
-                .findFirst().orElse(null);
-    }
 
 }
